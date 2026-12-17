@@ -18,3 +18,12 @@ class Library:
         for item in self._items:
             result += f"\n- {item.describe()}, {item.loan_days()} days"
         return result
+
+    def __len__(self):
+        return len(self._items)
+
+    def __contains__(self, title):
+        return any(item.title == title for item in self._items)
+
+    def __iter__(self):
+        return iter(self._items)
